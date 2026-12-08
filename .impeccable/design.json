@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T12:00:00Z",
+  "title": "Design System: JJ's Concrete & Limestone",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "oklch(17.7% 0.011 260)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232528",
+          "#404246",
+          "#5e6167",
+          "#7e838a",
+          "#a1a5ab",
+          "#c6c9ce",
+          "#eceef2"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Shade",
+        "canonical": "oklch(21.6% 0.016 256)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232529",
+          "#3e4248",
+          "#5c6269",
+          "#7c838d",
+          "#a0a6ae",
+          "#c5c9d0",
+          "#ebeff3"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink Lift",
+        "canonical": "oklch(28.2% 0.023 256)",
+        "tonalRamp": [
+          "#090b0e",
+          "#22252b",
+          "#3d424b",
+          "#5a626d",
+          "#798392",
+          "#9da6b2",
+          "#c3cad3",
+          "#eaeff6"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "oklch(95.3% 0.013 86)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262522",
+          "#44423d",
+          "#64615a",
+          "#868279",
+          "#a8a59d",
+          "#cbc9c3",
+          "#f0eeea"
+        ]
+      },
+      "limestone": {
+        "role": "tertiary",
+        "displayName": "Perth Limestone",
+        "canonical": "oklch(82.3% 0.066 86)",
+        "tonalRamp": [
+          "#0e0b04",
+          "#2c2412",
+          "#4d4024",
+          "#705f38",
+          "#95804e",
+          "#b5a37b",
+          "#d6c8a9",
+          "#f7eed8"
+        ]
+      },
+      "string": {
+        "role": "primary",
+        "displayName": "String Line Red",
+        "canonical": "oklch(60.6% 0.199 30)",
+        "tonalRamp": [
+          "#1d0201",
+          "#490803",
+          "#7b150a",
+          "#b02213",
+          "#e73522",
+          "#ff745f",
+          "#ffa794",
+          "#ffd8ca"
+        ]
+      },
+      "glow": {
+        "role": "secondary",
+        "displayName": "Glow Aqua",
+        "canonical": "oklch(89.1% 0.119 171)",
+        "tonalRamp": [
+          "#000f09",
+          "#002e22",
+          "#00503d",
+          "#00745a",
+          "#009b79",
+          "#55ba9d",
+          "#92dbc3",
+          "#cafbea"
+        ]
+      },
+      "on-ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "oklch(76.8% 0.018 84)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272520",
+          "#45423b",
+          "#666157",
+          "#888275",
+          "#aaa49a",
+          "#cdc9c0",
+          "#f1eee8"
+        ]
+      },
+      "on-bone-muted": {
+        "role": "neutral",
+        "displayName": "Bone Muted",
+        "canonical": "oklch(41.1% 0.015 79)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#45413c",
+          "#656159",
+          "#878178",
+          "#a9a49c",
+          "#ccc8c2",
+          "#f1eeea"
+        ]
+      },
+      "field-fill": {
+        "role": "neutral",
+        "displayName": "Field Fill",
+        "canonical": "#fbf9f4"
+      },
+      "field-stroke": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "#b7ae9c"
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Error Red",
+        "canonical": "#9c2219"
+      }
+    },
+    "dynamicTokens": [
+      {
+        "name": "--line",
+        "value": "rgb(mix(#e0412e, #7ff5d2, --night))",
+        "purpose": "The one accent. String Line Red by day, interpolated to Glow Aqua as --night runs 0 to 1 over the last stage of the home story (src/home.js). Defaults to var(--string) on every other page."
+      },
+      {
+        "name": "--night",
+        "value": "0..1",
+        "purpose": "Scroll-driven night amount; scales the line bloom, the night heading halo and the bottom scrim."
+      },
+      {
+        "name": "line-on-bone",
+        "value": "color-mix(in oklab, var(--line), #0e1116 38%)",
+        "purpose": "The string line's lit stroke where it crosses the bone quote panel; deepened so it holds on a light ground."
+      }
+    ],
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1s and section heads; Big Shoulders Display 800 uppercase."
+      },
+      "phone": {
+        "displayName": "Phone",
+        "purpose": "John's number wherever it is the primary action; 900, tabular figures."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Story stage headings and service-page prose H2s."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Service names in the services list; rail and mobile menu use the same face."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The paragraph under an H1, 40-44ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default reading text, sentence case."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, footer headings, button text."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Rail stage numbers, render disclosure note, legal line."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating-panel",
+        "value": "0 30px 60px -20px rgb(0 0 0 / 0.45)",
+        "purpose": "Only the quote card floating over the 3D stage."
+      },
+      {
+        "name": "line-ring",
+        "value": "0 0 0 2px var(--line), 0 6px 22px -6px var(--line)",
+        "purpose": "Ink button hover; borrows the current line colour."
+      },
+      {
+        "name": "header-seam",
+        "value": "0 1px 0 rgb(243 239 230 / 0.08)",
+        "purpose": "Hairline under the solid header, menu sheet and call bar."
+      },
+      {
+        "name": "glow-halo",
+        "value": "0 0 2px rgb(127 245 210 / 0.6), 0 0 22px rgb(127 245 210 / 0.5), 0 0 60px rgb(127 245 210 / 0.25)",
+        "purpose": "Text-shadow on the hero's glow word only."
+      },
+      {
+        "name": "type-over-scene",
+        "value": "0 2px 40px rgb(14 17 22 / 0.35)",
+        "purpose": "Text-shadow under display type set over the 3D yard (30px/0.4 for stage headings)."
+      },
+      {
+        "name": "input-focus",
+        "value": "0 0 0 3px rgb(224 65 46 / 0.28)",
+        "purpose": "Input focus halo inside the bone panel."
+      },
+      {
+        "name": "line-edge-on-bone",
+        "value": "drop-shadow(0 0 2.5px color-mix(in oklab, var(--line), transparent 30%))",
+        "purpose": "Tight edge definition on the string line's bone run only; not a bloom."
+      },
+      {
+        "name": "line-bloom",
+        "value": "drop-shadow(0 0 calc(var(--night) * 7px) var(--line))",
+        "purpose": "Night bloom on the string line's scene run, scaled by --night."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All UI transitions: header, nav underline, menu clip-path, arrows, card tuck, call bar."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "transform 0.3s ease-out; translateX(4px)",
+        "purpose": "Arrow in buttons and links on hover (6px in service rows)."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.96)",
+        "purpose": "Active state of buttons, header call and call bar."
+      },
+      {
+        "name": "underline-draw",
+        "value": "scaleX 0 to 1, 0.35s, origin left",
+        "purpose": "Nav link underline in --line."
+      },
+      {
+        "name": "scene-fade",
+        "value": "opacity 1.2s ease-out",
+        "purpose": "Canvas replaces the poster when the yard is ready; disabled under reduced motion."
+      },
+      {
+        "name": "scroll-scrub",
+        "value": "GSAP ScrollTrigger, stage progress top 92% to top 30%",
+        "purpose": "Drives the yard build, the sky, --night and the string-line run-out."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "600px"
+      },
+      {
+        "name": "md",
+        "value": "820px"
+      },
+      {
+        "name": "lg",
+        "value": "900px"
+      },
+      {
+        "name": "xl",
+        "value": "1100px"
+      }
+    ],
+    "scene": {
+      "skies": [
+        "sunrise",
+        "morning",
+        "sunset",
+        "night"
+      ],
+      "materials": {
+        "sand-base": "#eee3cf",
+        "grass": "#d9cfb8",
+        "mortar": "#b8a985",
+        "timber": "#a27b52",
+        "peg": "#9b764c",
+        "peg-top": "#ff6a1a",
+        "string": "#d8321f emissive #E0412E",
+        "colorbond": "#34363a",
+        "pallet": "#a8835a",
+        "slab": "broom-finish scan (Poly Haven concrete_floor_03) regraded to liquid-limestone cream, tinted rgb(0.9, 0.88, 0.85)",
+        "glow-path": "#7FF5D2"
+      },
+      "atmosphere": {
+        "haze": "THREE.Fog 45 to 330 units, colour solved per sky so that, lit and tone-mapped, it lands on the backdrop's measured horizon colour (public/assets/sky/sky.json); interpolated with the sky",
+        "horizon": "Below its horizon the skybox mixes to the sky's measured horizon colour (smoothstep 0.006 to -0.035 on view direction y); the photo's own ground is never shown",
+        "grade": "Sunrise and sunset backdrops carry a warm white-balance grade with a stronger, lower sun (intensity 4.6 / 4.2, minimum elevation 0.085 / 0.08); the sunset lighting HDR carries its own harder amber grade than its backdrop",
+        "terrain": "Land runs to the horizon in long low rises under the fog; the backdrop supplies only sky and far ranges"
+      },
+      "light": {
+        "sunColors": {
+          "sunrise": "#ffbe86",
+          "morning": "#fff3e4",
+          "sunset": "#ff7c38",
+          "night": "#9db6ff"
+        },
+        "sunrise": "Sun azimuth places it at frame right of the hero shot",
+        "goldenHour": "Morning to sunset blend over story progress 4.1 to 4.5, while the fence beat is read; sunset to night 4.55 to 4.97"
+      },
+      "staging": {
+        "dig": "A pallet of sawn limestone blocks sits beside the cut and empties as the wall rises",
+        "wall": "The final bank cut sits just behind the wall's back face: the wall rises from yard level and holds a backfilled bank; each block drops 0.1 m into place",
+        "glow": "The glow path runs 11.24 m from the back-door step, past the outdoor table, to the big pot in the left garden corner (copy: an 11 m path)",
+        "nightCamera": "Raised to [2.5, 4.0, 4.6], framing the whole glow path centre-right, clear of the copy"
+      },
+      "purpose": "Palette and atmosphere of the rendered yard in src/scene/yard.js; the string and glow tie the scene to --line."
+    }
+  },
+  "components": [
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Primary action on bone surfaces: label left, arrow right.",
+      "html": "<button class=\"ds-btn-ink\"><span>Send for a free quote</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 14px 20px; font: 700 1rem/1 'Hanken Grotesk', system-ui, sans-serif; background: #0e1116; color: #f3efe6; border: 0; border-radius: 2px; cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s; } .ds-btn-ink svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-ink:hover { background: #222a35; box-shadow: 0 0 0 2px #e0412e, 0 6px 22px -6px #e0412e; } .ds-btn-ink:hover svg { transform: translateX(4px); } .ds-btn-ink:focus-visible { outline: 2px solid #e0412e; outline-offset: 3px; } .ds-btn-ink:active { transform: scale(0.96); }"
+    },
+    {
+      "name": "Bone Button",
+      "kind": "button",
+      "refersTo": "button-bone",
+      "description": "Primary action on ink surfaces, such as a service hero.",
+      "html": "<div style=\"background:#0e1116;padding:24px\"><a class=\"ds-btn-bone\" href=\"#\"><span>Get a free quote</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-btn-bone { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 14px 20px; font: 700 1rem/1 'Hanken Grotesk', system-ui, sans-serif; background: #f3efe6; color: #0e1116; text-decoration: none; border-radius: 2px; transition: background-color 0.2s; } .ds-btn-bone svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-bone:hover { background: #fff; } .ds-btn-bone:hover svg { transform: translateX(4px); } .ds-btn-bone:focus-visible { outline: 2px solid #7ff5d2; outline-offset: 3px; } .ds-btn-bone:active { transform: scale(0.96); }"
+    },
+    {
+      "name": "Exit Link",
+      "kind": "custom",
+      "refersTo": "exit",
+      "description": "Text link with arrow and 1px underline; leads from a story stage or section to a service page.",
+      "html": "<div style=\"background:#0e1116;padding:24px;color:#f3efe6\"><a class=\"ds-exit\" href=\"#\">Limestone retaining walls <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-exit { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 700 1.0625rem/1.6 'Hanken Grotesk', system-ui, sans-serif; color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; transition: color 0.2s; } .ds-exit svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-exit:hover { color: #e0412e; } .ds-exit:hover svg { transform: translateX(4px); } .ds-exit:focus-visible { outline: 2px solid #7ff5d2; outline-offset: 3px; }"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "header-call",
+      "description": "Solid-state header: two-weight wordmark, nav with line underline, bone call button.",
+      "html": "<header class=\"ds-head\"><a class=\"ds-mark\" href=\"#\"><span class=\"ds-mark-jj\">JJ's</span><span class=\"ds-mark-rest\">Concrete &amp; Limestone</span></a><ul class=\"ds-nav\"><li><a href=\"#\" aria-current=\"page\">Services</a></li><li><a href=\"#\">Projects</a></li><li><a href=\"#\">Contact</a></li></ul><a class=\"ds-call\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.6 3.5h2.6l1.4 4.1-2 1.3a12 12 0 0 0 6.5 6.5l1.3-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z\"/></svg>0400 247 838</a></header>",
+      "css": ".ds-head { display: flex; align-items: center; gap: 32px; height: 72px; padding: 0 40px; background: rgb(14 17 22 / 0.94); box-shadow: 0 1px 0 rgb(243 239 230 / 0.08); color: #f3efe6; font-family: 'Hanken Grotesk', system-ui, sans-serif; } .ds-mark { display: inline-flex; align-items: baseline; gap: 0.4em; color: inherit; text-decoration: none; font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; text-transform: uppercase; line-height: 1; } .ds-mark-jj { font-weight: 900; font-size: 1.75rem; } .ds-mark-rest { font-weight: 700; font-size: 1.125rem; letter-spacing: 0.04em; color: #d8c394; } .ds-nav { display: flex; gap: 32px; margin: 0 0 0 auto; padding: 0; list-style: none; } .ds-nav a { position: relative; padding: 8px 0; color: inherit; text-decoration: none; font-weight: 500; font-size: 0.9375rem; } .ds-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: #e0412e; transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover::after, .ds-nav a[aria-current='page']::after { transform: scaleX(1); } .ds-nav a:focus-visible { outline: 2px solid #7ff5d2; outline-offset: 3px; } .ds-call { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; background: #f3efe6; color: #0e1116; font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; border-radius: 2px; transition: background-color 0.2s; } .ds-call svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; } .ds-call:hover { background: #fff; } .ds-call:active { transform: scale(0.96); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Quote form field inside the bone panel: label above, near-square input, red focus halo.",
+      "html": "<div style=\"background:#f3efe6;padding:24px;color:#0e1116\"><div class=\"ds-field\"><label for=\"ds-q\">What's the job? <span class=\"ds-opt\">Optional</span></label><input id=\"ds-q\" placeholder=\"Suburb, rough size, and what you're after\"></div></div>",
+      "css": ".ds-field { display: grid; gap: 8px; font-family: 'Hanken Grotesk', system-ui, sans-serif; } .ds-field label { font-weight: 700; font-size: 0.9375rem; } .ds-opt { font-weight: 400; color: #4f4a42; } .ds-field input { width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 14px; font: 400 1.0625rem/1.4 'Hanken Grotesk', system-ui, sans-serif; color: #0e1116; background: #fbf9f4; border: 1px solid #b7ae9c; border-radius: 2px; transition: border-color 0.2s, box-shadow 0.2s; } .ds-field input::placeholder { color: #6f685d; } .ds-field input:hover { border-color: #8a8270; } .ds-field input:focus { outline: none; border-color: #0e1116; box-shadow: 0 0 0 3px rgb(224 65 46 / 0.28); }"
+    },
+    {
+      "name": "Quote Card",
+      "kind": "card",
+      "refersTo": "quote-card",
+      "description": "The single floating bone layer over the 3D stage: phone at display size and the quote action.",
+      "html": "<div class=\"ds-qc\"><p class=\"ds-qc-label\">Free quotes, any size job</p><a class=\"ds-qc-phone\" href=\"#\">0400 247 838</a><p class=\"ds-qc-who\">Ask for John · Mundaring WA</p><a class=\"ds-qc-btn\" href=\"#\"><span>Get a free quote</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-qc { display: grid; gap: 8px; width: 380px; max-width: 100%; box-sizing: border-box; padding: 32px; background: #f3efe6; color: #0e1116; border-radius: 2px; box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.45); font-family: 'Hanken Grotesk', system-ui, sans-serif; } .ds-qc p { margin: 0; } .ds-qc-label { font-weight: 700; font-size: 0.9375rem; } .ds-qc-phone { margin-top: 8px; color: inherit; text-decoration: none; font: 900 3.25rem/0.95 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums; } .ds-qc-phone:hover { color: #e0412e; } .ds-qc-who { margin-bottom: 16px !important; color: #4f4a42; font-size: 0.9375rem; } .ds-qc-btn { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 14px 20px; background: #0e1116; color: #f3efe6; font-weight: 700; text-decoration: none; border-radius: 2px; transition: background-color 0.2s, box-shadow 0.2s; } .ds-qc-btn svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-qc-btn:hover { background: #222a35; box-shadow: 0 0 0 2px #e0412e, 0 6px 22px -6px #e0412e; } .ds-qc-btn:hover svg { transform: translateX(4px); } .ds-qc-btn:focus-visible { outline: 2px solid #e0412e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Services List Row",
+      "kind": "custom",
+      "refersTo": "service-row",
+      "description": "Full-width service row between bone hairlines; name in display caps turns glow aqua on hover.",
+      "html": "<ul class=\"ds-sl\"><li><a href=\"#\"><span class=\"ds-sl-name\">Limestone walls</span><span class=\"ds-sl-line\">Retaining walls, mortar matched to the stone.</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></li><li><a href=\"#\"><span class=\"ds-sl-name\">Glow concrete</span><span class=\"ds-sl-line\">Charges by day, glows all night.</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></li></ul>",
+      "css": ".ds-sl { margin: 0; padding: 0 24px; list-style: none; background: #0e1116; color: #f3efe6; font-family: 'Hanken Grotesk', system-ui, sans-serif; } .ds-sl li:first-child a { border-top: 1px solid rgb(243 239 230 / 0.14); } .ds-sl a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 28px; gap: 24px; align-items: baseline; padding: 24px 0; color: inherit; text-decoration: none; border-bottom: 1px solid rgb(243 239 230 / 0.14); transition: color 0.25s, padding 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-sl-name { font: 800 2.25rem/1 'Big Shoulders Display', 'Arial Narrow', sans-serif; text-transform: uppercase; transition: color 0.25s; } .ds-sl-line { color: #b9b3a7; } .ds-sl svg { width: 24px; height: 24px; align-self: center; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s; } .ds-sl a:hover { padding-left: 12px; } .ds-sl a:hover .ds-sl-name, .ds-sl a:hover svg { color: #7ff5d2; } .ds-sl a:hover svg { transform: translateX(6px); } .ds-sl a:focus-visible { outline: 2px solid #7ff5d2; outline-offset: 3px; }"
+    },
+    {
+      "name": "Story Beat",
+      "kind": "custom",
+      "refersTo": "beat",
+      "description": "A numbered stage over the yard: line-coloured number, headline, one measurement, exit to the service.",
+      "html": "<article class=\"ds-beat\"><div class=\"ds-beat-head\"><span class=\"ds-beat-n\">02</span><h2>Limestone, course by course.</h2></div><p class=\"ds-measure\"><span class=\"ds-measure-k\">Example yard</span> three 350 mm courses and capping, 14 m long</p><a class=\"ds-beat-exit\" href=\"#\">Limestone retaining walls <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></article>",
+      "css": ".ds-beat { display: flex; flex-direction: column; gap: 16px; max-width: 560px; padding: 40px; background: linear-gradient(90deg, #0e1116, #222a35); color: #f3efe6; font-family: 'Hanken Grotesk', system-ui, sans-serif; } .ds-beat-head { display: flex; align-items: baseline; gap: 16px; } .ds-beat-n { flex: none; width: 2.2ch; font-weight: 600; font-size: 0.9375rem; font-variant-numeric: tabular-nums; color: #e0412e; } .ds-beat h2 { margin: 0; font: 800 3.5rem/0.92 'Big Shoulders Display', 'Arial Narrow', sans-serif; text-transform: uppercase; text-shadow: 0 2px 30px rgb(14 17 22 / 0.4); } .ds-measure { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; margin: 0 0 0 calc(2.2ch + 16px); font-weight: 600; font-variant-numeric: tabular-nums; } .ds-measure::before { content: ''; width: 28px; height: 2px; background: #e0412e; align-self: center; } .ds-measure-k { color: rgb(243 239 230 / 0.86); font-weight: 500; } .ds-beat-exit { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; margin-left: calc(2.2ch + 16px); color: inherit; font-weight: 700; text-decoration: none; transition: color 0.2s; } .ds-beat-exit svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-beat-exit:hover { color: #e0412e; } .ds-beat-exit:hover svg { transform: translateX(4px); } .ds-beat-exit:focus-visible { outline: 2px solid #7ff5d2; outline-offset: 3px; } @media (max-width: 820px) { .ds-beat-head { gap: 12px; } .ds-measure, .ds-beat-exit { margin-left: 0; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Glow Line",
+    "overview": "The site is a working backyard seen through a night-ink frame. A photoreal Three.js yard (scanned sand, Perth limestone block, liquid limestone, Colorbond) fills the stage behind the interface under a real sky that moves from sunrise to night with the scroll. The interface never competes with that render: type sits directly on the scene behind dark scrims, and the only flat light surface is the bone quote panel. Everything else is ink, bone text and one travelling line.\n\nThat line is the system's signature. By day it is the builder's string line, red, run from the hero down the left margin, bending under each stage's exit. At the last stage it tints continuously to the aqua of glow-in-the-dark concrete and picks up a soft bloom. The same value, `--line`, drives the nav underline, the active stage number, the measurement rule and the button hover ring, so every accent on the page changes state with the yard. Red and aqua are never two accents on screen at once; they are one accent at two times of day.\n\nThe voice is a tradesman's: heavy condensed capitals for what was built, a plain grotesk for how it was done, real measurements in tabular figures, near-square corners. It is dense where it explains a job and empty where the render needs room.",
+    "keyCharacteristics": [
+      "Night ink (#0e1116) ground with bone (#f3efe6) text; the 3D yard is the imagery, not stock photography.",
+      "One accent line, `--line`, that is string red by day and glow aqua by night, driven by scroll.",
+      "Big Shoulders Display in uppercase for headings and the phone number; Hanken Grotesk for everything read.",
+      "One flat bone panel per view, carrying the phone number and the quote form.",
+      "2px corners throughout; hairline bone dividers at 14% for lists."
+    ],
+    "rules": [
+      {
+        "name": "The One Line Rule",
+        "body": "There is one accent at a time, and it is `--line`. Anything that marks progress, activity or emphasis reads `var(--line)`, never a hard-coded red or aqua, so it turns with the night.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Emits Only In Aqua Rule",
+        "body": "Glow (text-shadow halo, drop-shadow bloom, the white core on the line) belongs to aqua and the night state only. Red never glows; bone never glows. The one exception is edge definition, not light: where the line crosses the bone panel it is deepened 38% toward Night Ink and carries a 2.5px drop-shadow of itself so it holds on a light ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Caps Are Built Rule",
+        "body": "Uppercase belongs to Big Shoulders Display alone. Body copy, labels, buttons and footer headings stay in sentence case in Hanken Grotesk.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Measure Rule",
+        "body": "Phone numbers, stage numbers and job measurements use tabular figures so they read as specification, not marketing.",
+        "section": "typography"
+      },
+      {
+        "name": "The Layer Earns Its Shadow Rule",
+        "body": "A shadow appears only where a surface truly floats over the moving scene. Panels inside page flow (the large quote panel, lists, photo tiles) stay flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Horizon Is One Colour Rule",
+        "body": "Below the horizon the skybox, the distance fog and the far terrain all resolve to each sky's measured horizon colour. The photo's own projected ground is never shown.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** read every accent from `var(--line)` so it turns from #e0412e to #7ff5d2 with the night.",
+      "**Do** keep one flat bone surface per view: the quote panel or the quote card, never both on screen.",
+      "**Do** set headings in Big Shoulders Display 800 uppercase at line-height 0.92, and the phone number in 900 with tabular figures.",
+      "**Do** put text over the 3D yard behind ink scrims and soft ink text-shadow, never inside boxes or cards.",
+      "**Do** keep corners at 2px and dividers at 1px bone 14% on ink.",
+      "**Do** give every story stage one real measurement and one exit to its service page.",
+      "**Do** keep focus visible: a 2px Glow Aqua outline at 3px offset on ink, String Line Red on bone."
+    ],
+    "donts": [
+      "**Don't** let red glow, or add a second accent colour beside the line.",
+      "**Don't** add bone or tinted cards over the yard; the quote card is the single floating layer.",
+      "**Don't** set body, labels or buttons in uppercase or in the display face.",
+      "**Don't** round corners beyond 2px or add pill shapes.",
+      "**Don't** add shadows to surfaces that sit in page flow.",
+      "**Don't** replace the rendered yard with stock driveway photography; real job photos belong in the job files grid, never shown above their native width."
+    ]
+  }
+}

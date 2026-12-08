@@ -1,0 +1,116 @@
+/* ---------- the story: sticky 3D stage behind scrolling beats */
+.story { position: relative; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.viz, .viz canvas, .poster, .scrim, .grain { position: absolute; inset: 0; width: 100%; height: 100%; }
+.viz canvas { display: block; opacity: 0; transition: opacity 1.2s ease-out; }
+.is-ready .viz canvas { opacity: 1; }
+.poster { pointer-events: none; background: #c9b48f center / cover no-repeat; transition: opacity 1.2s ease-out; }
+.is-ready .poster { opacity: 0; }
+.scrim {
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(14 17 22 / 0.55) 0, rgb(14 17 22 / 0) 160px),
+    linear-gradient(90deg, rgb(14 17 22 / 0.78) 0, rgb(14 17 22 / 0.5) 28%, rgb(14 17 22 / 0) 58%),
+    linear-gradient(0deg, rgb(14 17 22 / calc(0.5 + var(--night, 0) * 0.5)) 0, rgb(14 17 22 / 0) 34%);
+}
+.grain {
+  pointer-events: none; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* the calm panel: one flat bone surface that rides the whole story */
+.quote-card {
+  position: absolute; right: var(--gutter); bottom: var(--s8); z-index: 3;
+  width: min(380px, 30vw);
+  background: var(--bone); color: var(--on-bone);
+  padding: var(--s6);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.45);
+  display: grid; gap: var(--s2);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out), visibility 0s;
+}
+/* once the story starts, the card steps aside so the yard is unobstructed; the header keeps the call */
+.quote-card.is-tucked { opacity: 0; transform: translateY(24px); visibility: hidden; transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out), visibility 0s 0.4s; }
+.qc-label { font-weight: 700; font-size: 0.9375rem; }
+.qc-phone { font-family: var(--display); font-weight: 900; font-size: clamp(2.5rem, 3.4vw, 3.25rem); line-height: 0.95; text-decoration: none; font-variant-numeric: tabular-nums; margin-top: var(--s2); }
+.qc-phone:hover { color: var(--string); }
+.qc-who { color: var(--on-bone-muted); font-size: 0.9375rem; margin-bottom: var(--s4); }
+.quote-card .btn { width: 100%; }
+
+/* stage rail */
+.rail { position: absolute; left: var(--gutter); bottom: var(--s8); z-index: 3; }
+.rail ol { display: flex; gap: var(--s5); }
+.rail a {
+  display: inline-flex; align-items: baseline; gap: var(--s2);
+  min-height: 44px; padding: var(--s2) 0; text-decoration: none;
+  font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.25rem; letter-spacing: 0.02em;
+  color: rgb(243 239 230 / 0.55); transition: color 0.3s;
+}
+.rail-n { font-family: var(--body); font-weight: 600; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.rail a:hover { color: var(--on-ink); }
+.rail a.is-active { color: var(--on-ink); }
+.rail a.is-active .rail-n { color: var(--line); }
+.rail a.is-done { color: rgb(243 239 230 / 0.8); }
+
+/* ---------- beats */
+.beats { position: relative; z-index: 2; pointer-events: none; padding-left: calc(var(--gutter) + var(--s7)); margin-top: -100vh; margin-top: -100lvh; }
+.beats a { pointer-events: auto; }
+.beat { min-height: 76vh; min-height: 76svh; display: flex; flex-direction: column; justify-content: center; gap: var(--s4); max-width: 560px; padding: var(--s9) 0; }
+.beat--hero { min-height: 100vh; min-height: 100svh; justify-content: flex-start; padding-top: calc(var(--head-h) + clamp(32px, 11vh, 120px)); max-width: 820px; }
+.beat--glow { min-height: 108vh; min-height: 108svh; }
+.beat h1 { font-size: clamp(3.5rem, 7.2vw, 6rem); color: var(--on-ink); text-shadow: 0 2px 40px rgb(14 17 22 / 0.35); }
+.glow-word { color: var(--glow); text-shadow: 0 0 2px rgb(127 245 210 / 0.6), 0 0 22px rgb(127 245 210 / 0.5), 0 0 60px rgb(127 245 210 / 0.25); }
+.lede { margin-top: var(--s5); max-width: 40ch; font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.5; color: var(--on-ink); text-shadow: 0 1px 18px rgb(14 17 22 / 0.5); }
+.note { margin-top: var(--s3); font-size: 0.8125rem; color: var(--on-ink-muted); }
+
+.beat-head { position: relative; display: flex; align-items: baseline; gap: var(--s4); }
+.beat--glow h2 { text-shadow: 0 2px 30px rgb(14 17 22 / 0.4), 0 0 calc(var(--night, 0) * 26px) rgb(127 245 210 / 0.45); }
+.beat-n { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.9375rem; color: var(--line); flex: none; width: 2.2ch; }
+.beat h2 { font-size: clamp(2.5rem, 4.4vw, 4.25rem); text-shadow: 0 2px 30px rgb(14 17 22 / 0.4); }
+.beat > p { max-width: 44ch; font-size: 1.125rem; line-height: 1.55; text-shadow: 0 1px 16px rgb(14 17 22 / 0.6); margin-left: calc(2.2ch + var(--s4)); }
+.measure { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s3); row-gap: 2px; font-weight: 600; font-size: 1rem !important; font-variant-numeric: tabular-nums; }
+.measure::before { content: ''; width: 28px; height: 2px; background: var(--line); flex: none; align-self: center; }
+.measure-k { color: rgb(243 239 230 / 0.86); font-weight: 500; white-space: nowrap; }
+.beat .exit { margin-left: calc(2.2ch + var(--s4)); align-self: flex-start; color: var(--on-ink); }
+.beat .exit { border-bottom-color: transparent; } /* the string line is its underline */
+.beat .exit:hover { color: var(--line); text-shadow: 0 0 calc(var(--night, 0) * 14px) var(--line); }
+
+/* the string line: one continuous stroke, run out down the page with the scroll.
+   It bends under each stage's exit, and ends as the underline of John's number. */
+.stringline { position: absolute; inset: 0 auto auto 0; z-index: 3; pointer-events: none; overflow: visible; }
+.stringline path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sl-track { stroke: rgb(243 239 230 / 0.13); stroke-width: 2; }
+.sl-lit { stroke: var(--line); stroke-width: 2.5; filter: drop-shadow(0 0 calc(var(--night, 0) * 7px) var(--line)); }
+.sl-core { stroke: rgb(255 255 255 / calc(var(--night, 0) * 0.85)); stroke-width: 0.9; }
+.sl-node { fill: var(--line); }
+.sl-node--off { fill: rgb(243 239 230 / 0.25); }
+.sl-term { fill: var(--line); stroke: rgb(14 17 22 / 0.55); stroke-width: 1.5; }
+.sl-term.sl-node--off { fill: rgb(243 239 230 / 0.25); }
+/* where the line crosses the bone quote panel it reads as a lit tube on a light ground: deeper core, tight glow */
+.sl-bone-track { stroke: rgb(14 17 22 / 0.12); stroke-width: 2; }
+.sl-bone-lit { stroke: color-mix(in oklab, var(--line), #0e1116 38%); stroke-width: 2.75; filter: drop-shadow(0 0 2.5px color-mix(in oklab, var(--line), transparent 30%)); }
+.sl-bone-core { stroke: rgb(255 255 255 / calc(var(--night, 0) * 0.6)); stroke-width: 0.8; }
+
+.page-home .services { padding-left: calc(var(--gutter) + var(--s7)); padding-top: var(--s8); }
+
+@media (max-width: 1100px) {
+  .quote-card { width: 320px; padding: var(--s5); }
+  .rail { display: none; }
+}
+@media (max-width: 820px) {
+  .quote-card { display: none; }
+  .beats { padding-left: calc(var(--gutter) + var(--s5)); padding-right: var(--gutter); }
+  .beat { justify-content: flex-end; padding: var(--s7) 0 calc(var(--s9) + 24px); min-height: 84svh; }
+  .beat--hero { justify-content: flex-start; padding-top: calc(var(--head-h) + var(--s7)); }
+  .beat > p, .beat .exit { margin-left: 0; }
+  .beat-head { gap: var(--s3); }
+  .scrim {
+    background:
+      linear-gradient(180deg, rgb(14 17 22 / 0.7) 0, rgb(14 17 22 / 0.2) 42%, rgb(14 17 22 / 0) 55%),
+      linear-gradient(0deg, rgb(14 17 22 / 0.85) 0, rgb(14 17 22 / 0.45) 38%, rgb(14 17 22 / 0) 60%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viz canvas, .poster { transition: none; }
+}

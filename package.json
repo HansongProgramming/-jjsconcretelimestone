@@ -1,0 +1,24 @@
+{
+  "name": "jjs-concrete-limestone",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "posters": "node scripts/render-posters.mjs",
+    "director": "vite --open /?director"
+  },
+  "dependencies": {
+    "@fontsource/big-shoulders-display": "^5.3.1",
+    "@fontsource/hanken-grotesk": "^5.3.1",
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "playwright-core": "^1.65.2",
+    "vite": "^8.4.1"
+  }
+}

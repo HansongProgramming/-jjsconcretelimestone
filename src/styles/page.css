@@ -1,0 +1,58 @@
+/* ---------- service pages */
+.svc-hero { position: relative; min-height: 86vh; min-height: 86svh; display: flex; align-items: flex-end; overflow: hidden; }
+.svc-hero .viz { position: absolute; inset: 0; }
+.svc-hero.is-ready .viz canvas { opacity: 1; }
+.svc-hero.is-ready .poster { opacity: 0; }
+.svc-hero .scrim {
+  background:
+    linear-gradient(180deg, rgb(14 17 22 / 0.55) 0, rgb(14 17 22 / 0) 160px),
+    linear-gradient(90deg, rgb(14 17 22 / 0.8) 0, rgb(14 17 22 / 0.45) 34%, rgb(14 17 22 / 0) 62%),
+    linear-gradient(0deg, rgb(14 17 22 / 1) 0, rgb(14 17 22 / 0) 46%);
+}
+.svc-hero-copy { position: relative; z-index: 2; padding: calc(var(--head-h) + var(--s9)) var(--gutter) var(--s9); max-width: 900px; display: grid; gap: var(--s5); }
+.svc-hero h1 { font-size: clamp(3.25rem, 7vw, 6rem); text-shadow: 0 2px 40px rgb(14 17 22 / 0.35); }
+.svc-hero .lede { margin-top: 0; max-width: 44ch; }
+.svc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s6); margin-top: var(--s3); }
+.btn-bone { background: var(--bone); color: var(--ink); }
+.btn-bone:hover { background: #fff; }
+.svc-actions .exit { color: var(--on-ink); }
+
+.svc-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--s9); padding: var(--s9) var(--gutter) var(--s10); }
+.prose { max-width: 66ch; }
+.prose h2, .svc-more-h, .plain-head h1 { font-size: clamp(2.5rem, 4.6vw, 4rem); margin-bottom: var(--s6); }
+.prose p { font-size: 1.1875rem; line-height: 1.65; color: var(--on-ink); }
+.prose p + p { margin-top: var(--s5); }
+.prose strong { color: var(--limestone); font-weight: 700; }
+.svc-facts { align-self: start; position: sticky; top: calc(var(--head-h) + var(--s6)); padding-top: var(--s3); }
+.svc-facts ul { display: grid; gap: 0; border-top: 1px solid rgb(243 239 230 / 0.14); }
+.svc-facts li { display: flex; align-items: center; gap: var(--s4); padding: var(--s4) 0; border-bottom: 1px solid rgb(243 239 230 / 0.14); font-weight: 600; }
+.svc-facts li::before { content: ''; width: 24px; height: 2px; background: var(--string); flex: none; }
+
+.svc-more { padding: 0 var(--gutter) var(--s10); }
+.svc-more .service-list a { grid-template-columns: minmax(0, 1fr) 28px; }
+
+@media (max-width: 900px) {
+  .svc-body { grid-template-columns: 1fr; gap: var(--s7); padding-top: var(--s8); }
+  .svc-facts { position: static; }
+  .svc-hero-copy { padding-bottom: var(--s8); }
+}
+
+/* ---------- plain pages (projects, contact) */
+.plain-head { padding: calc(var(--head-h) + var(--s9)) var(--gutter) var(--s8); max-width: 980px; }
+.plain-head h1 { font-size: clamp(3.5rem, 8vw, 6rem); margin-bottom: var(--s5); }
+.plain-head .lede { color: var(--on-ink-muted); text-shadow: none; }
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s7) var(--s5); padding: 0 var(--gutter) var(--s10); }
+.photos .wide { grid-column: span 2; }
+.photos img { aspect-ratio: 1 / 1; }
+.photos .wide img { aspect-ratio: 2 / 1; }
+/* the 2015 job photos are never shown above their native size */
+.photos li:not(.wide) figure { max-width: 683px; }
+.photos .wide figure { max-width: 965px; }
+@media (max-width: 900px) {
+  .photos { grid-template-columns: 1fr 1fr; }
+  .photos img, .photos .wide img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 600px) {
+  .photos { grid-template-columns: 1fr; }
+  .photos .wide { grid-column: auto; }
+}
