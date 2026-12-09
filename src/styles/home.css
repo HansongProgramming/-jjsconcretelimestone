@@ -4,7 +4,7 @@
 .viz, .viz canvas, .poster, .scrim, .grain { position: absolute; inset: 0; width: 100%; height: 100%; }
 .viz canvas { display: block; opacity: 0; transition: opacity 1.2s ease-out; }
 .is-ready .viz canvas { opacity: 1; }
-.poster { pointer-events: none; background: #c9b48f center / cover no-repeat; transition: opacity 1.2s ease-out; }
+.poster { pointer-events: none; background: center / cover no-repeat; transition: opacity 1.2s ease-out; }
 .is-ready .poster { opacity: 0; }
 .scrim {
   pointer-events: none;

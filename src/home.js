@@ -165,7 +165,7 @@ async function boot() {
   const webgl = (() => {
     try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
   })();
-  poster.style.backgroundImage = `url(${import.meta.env.BASE_URL}assets/posters/stage-0${matchMedia('(max-width: 820px)').matches ? '-m' : ''}.jpg)`;
+  // the stage stays dark until the 3D scene is ready and fades in; stills are only the no-WebGL / error fallback
   if (!webgl) { initPosterFallback(); return; }
   const { createYard } = await import('./scene/yard.js');
   yard = createYard(canvas, { reducedMotion: reduced, director: directing });
