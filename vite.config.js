@@ -6,18 +6,27 @@ import { fileURLToPath } from 'node:url';
 const root = dirname(fileURLToPath(import.meta.url));
 const services = (existsSync(resolve(root, 'services')) ? readdirSync(resolve(root, 'services')) : []).filter((d) => existsSync(resolve(root, 'services', d, 'index.html')));
 
+// GitHub Pages serves this repo at https://<user>.github.io/-jjsconcretelimestone/, so the build
+// lives under that path. Dev stays at '/'. Override with BASE_PATH (e.g. '/' for a custom domain).
+const PAGES_BASE = process.env.BASE_PATH || '/-jjsconcretelimestone/';
+
 // <!--@name--> pulls src/partials/name.html into a page; <!--@name key="value"--> fills {{key}}
 function partials() {
+  let base = '/';
   return {
     name: 'partials',
+    configResolved(config) { base = config.base; },
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        return html.replace(/<!--@([a-z-]+)((?:\s+[a-z-]+="[^"]*")*)\s*-->/g, (_, name, attrs) => {
+        html = html.replace(/<!--@([a-z-]+)((?:\s+[a-z-]+="[^"]*")*)\s*-->/g, (_, name, attrs) => {
           let out = readFileSync(resolve(root, 'src/partials', `${name}.html`), 'utf8');
           for (const [, k, v] of attrs.matchAll(/([a-z-]+)="([^"]*)"/g)) out = out.replaceAll(`{{${k}}}`, v);
           return out.replace(/\{\{[a-z-]+\}\}/g, '');
         });
+        // Vite prefixes the base onto scripts, styles and images, but not onto page links
+        if (base !== '/') html = html.replace(/(<a\b[^>]*?\shref=")\/(?!\/)/g, `$1${base}`);
+        return html;
       },
     },
   };
@@ -65,7 +74,8 @@ function directorSave() {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === 'build' || isPreview ? PAGES_BASE : '/',
   plugins: [partials(), directorSave()],
   server: { port: 5173 },
   build: {
@@ -79,4 +89,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

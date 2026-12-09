@@ -165,7 +165,7 @@ async function boot() {
   const webgl = (() => {
     try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
   })();
-  poster.style.backgroundImage = `url(/assets/posters/stage-0${matchMedia('(max-width: 820px)').matches ? '-m' : ''}.jpg)`;
+  poster.style.backgroundImage = `url(${import.meta.env.BASE_URL}assets/posters/stage-0${matchMedia('(max-width: 820px)').matches ? '-m' : ''}.jpg)`;
   if (!webgl) { initPosterFallback(); return; }
   const { createYard } = await import('./scene/yard.js');
   yard = createYard(canvas, { reducedMotion: reduced, director: directing });
@@ -209,7 +209,7 @@ function initPosterFallback() {
     const i = Math.round(progress);
     if (i === shown) return;
     shown = i;
-    poster.style.backgroundImage = `url(/assets/posters/stage-${i}${mobile ? '-m' : ''}.jpg)`;
+    poster.style.backgroundImage = `url(${import.meta.env.BASE_URL}assets/posters/stage-${i}${mobile ? '-m' : ''}.jpg)`;
   };
   ScrollTrigger.create({ trigger: '.beats', start: 'top top', end: 'bottom bottom', onUpdate: show });
   show();

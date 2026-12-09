@@ -13,7 +13,7 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import SHOTS from './shots.json';
 
-const A = '/assets/';
+const A = `${import.meta.env.BASE_URL}assets/`;
 const SKIES = ['sunrise', 'morning', 'sunset', 'night'];
 // where each sky's sun (or after-glow) sits, as atan2(z, x) in world degrees
 const SUN_AZ = { sunrise: -98, morning: 36, sunset: -78, night: -96 };

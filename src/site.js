@@ -37,7 +37,7 @@ export function initSite() {
   const here = location.pathname.replace(/index\.html$/, '');
   head?.querySelectorAll('.nav-list a').forEach((a) => {
     const p = new URL(a.href).pathname;
-    if (p !== '/' && here.startsWith(p)) a.setAttribute('aria-current', 'page');
+    if (p !== import.meta.env.BASE_URL && here.startsWith(p)) a.setAttribute('aria-current', 'page');
   });
 
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
